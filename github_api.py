@@ -6,10 +6,6 @@ load_dotenv()
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 
-print("================================")
-print("GitHub Token:", GITHUB_TOKEN)
-print("================================")
-
 headers = {
     "Authorization" : f"Bearer {GITHUB_TOKEN}"
 }
