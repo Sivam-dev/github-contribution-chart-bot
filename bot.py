@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 from discord import app_commands
+from datetime import datetime, timezone
 from contributions import get_contributions
 from chart_renderer import draw_chart
 
@@ -45,8 +46,19 @@ async def github(interaction: discord.Interaction, username:str):
 
     image_path = draw_chart(weeks)
 
+    now = datetime.now(timezone.utc)
+
+    embed = discord.Embed(
+        title=f"{username}'s GitHub Contributions",
+        color=0x40c463
+    )
+    embed.set_image(url="attachment://github_contributions.png")
+    embed.set_footer(text=f"GitHub: {username}  •  {now.strftime('%B %d, %Y at %H:%M UTC')}")
+    embed.timestamp = now
+
     await interaction.followup.send(
-        file=discord.File(image_path)
+        embed=embed,
+        file=discord.File(image_path, filename="github_contributions.png")
     )
 
 

@@ -5,7 +5,7 @@ CELL_GAP = 2
 PADDING = 20           
 
 COLORS = {
-    0: "#ebedf0",   
+    0: "#212122",   
     1: "#9be9a8",   
     2: "#40c463",   
     3: "#30a14e",   
@@ -38,7 +38,7 @@ def draw_chart(weeks):
     image = Image.new(
         "RGB",
         (width, height),
-        "white"
+        "black"
     )
 
     draw = ImageDraw.Draw(image)

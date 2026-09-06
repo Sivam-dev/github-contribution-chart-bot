@@ -50,7 +50,6 @@ def get_contributions(username):
 
     data = response.json()
 
-    # Handle invalid usernames
     if data.get("data", {}).get("user") is None:
         return None
 
